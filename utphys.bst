@@ -84,7 +84,11 @@
 %
 %     \href{http://cogprints.org/5542}{{\tt Cogprints:5542}}
 %
-%  If a "doi" field is present, then the journal reference becomes a
+%  If a
+%
+%       doi = "10.xxxx"
+%
+%  field is present, then the journal reference becomes a
 %  clickable hyperlink to the online journal version of the paper.
 %
 % The bibtex output produced by SPIRES, while far from perfect, is pretty
@@ -367,14 +371,23 @@ FUNCTION {format.url}
   if$
 }
 
+FUNCTION {add.doi}
+{ duplicate$ empty$
+    { skip$ }
+    { doi empty$
+        {}
+        {"\href{http://dx.doi.org/" doi * "}{" * swap$ * "}" *}
+      if$
+    }
+  if$
+}
+
 FUNCTION {format.report}
 { report empty$
      { ""}
      { report}
      if$
 }
-
-
 
 FUNCTION {format.editors}
 { editor empty$
@@ -764,18 +777,13 @@ FUNCTION {article}
   blank.sep
   crossref missing$
   { journal missing$   
-    {}
-    { doi missing$
-        {format.journal}
-        { "\href{http://dx.doi.org/" doi * "}{" *
-            format.journal * "}" *}
-       if$ output
-      }
+        {}
+        { format.journal add.doi "journal" output.check}
       if$
-      report missing$
+    report missing$
         {format.eprint output}
         {blank.sep format.report output format.eprint output}
-        if$
+      if$
     }
     { format.article.crossref output.nonnull
       format.pages output
@@ -803,7 +811,7 @@ FUNCTION {book}
       if$
     }
   if$
-  format.btitle "title" output.check
+  format.btitle add.doi "title" output.check
   crossref missing$
     { format.bvolume output
       new.block
@@ -875,14 +883,14 @@ FUNCTION {inbook}
   format.btitle "title" output.check
   crossref missing$
     { format.bvolume output
-      format.chapter.pages "chapter and pages" output.check
+      format.chapter.pages add.doi "chapter and pages" output.check
       new.block
       format.number.series output
       new.block
       publisher "publisher" output.check
       address output
     }
-    { format.chapter.pages "chapter and pages" output.check
+    { format.chapter.pages add.doi "chapter and pages" output.check
       new.block
       format.book.crossref output.nonnull
     }
@@ -904,7 +912,7 @@ FUNCTION {incollection}
 { output.bibitem
   format.collaboration output
   format.authors "author" output.check
-  format.title "title" output.check
+  format.title add.doi "title" output.check
   blank.sep
   crossref missing$
     { format.in.ed.booktitle "booktitle" output.check
@@ -936,7 +944,7 @@ FUNCTION {inproceedings}
 { output.bibitem
   format.collaboration output
   format.authors "author" output.check
-  format.title "title" output.check
+  format.title add.doi "title" output.check
   blank.sep
   crossref missing$
     { format.in.ed.booktitle "booktitle" output.check
@@ -1007,7 +1015,7 @@ FUNCTION {manual}
 FUNCTION {mastersthesis}
 { output.bibitem
   format.authors "author" output.check
-  format.title "title" output.check
+  format.title add.doi "title" output.check
   blank.sep
   "Master's thesis" format.thesis.type output.nonnull
   school "school" output.check
@@ -1049,7 +1057,7 @@ FUNCTION {misc}
 FUNCTION {phdthesis}
 { output.bibitem
   format.authors "author" output.check
-  format.btitle "title" output.check
+  format.btitle add.doi "title" output.check
   new.block
   "PhD thesis" format.thesis.type output.nonnull
   school "school" output.check
@@ -1072,7 +1080,7 @@ FUNCTION {proceedings}
     { organization output }
     { format.editors output.nonnull }
   if$
-  format.btitle "title" output.check
+  format.btitle add.doi "title" output.check
   format.bvolume output
   format.number.series output
   editor empty$
@@ -1098,7 +1106,7 @@ FUNCTION {techreport}
 { output.bibitem
   format.collaboration output
   format.authors "author" output.check
-  format.title "title" output.check
+  format.title add.doi "title" output.check
   blank.sep
   format.tr.number output.nonnull
   institution "institution" output.check
