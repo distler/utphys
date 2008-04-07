@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 2.1. Based on:
+% UT Physics bibliographic style, ver. 2.2. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -45,6 +45,7 @@
 %                   ver 1.9   6/05 - eprint support for other entry types
 %                   ver 2.0   4/08 - support "new-style" eprint identifiers
 %                   ver 2.1   4/08 - support for "url" field
+%                   ver 2.2   4/08 - support for "doi" field
 %
 % HyperTeX Wizardry:
 %
@@ -81,7 +82,10 @@
 %
 %  produces
 %
-%     \href{http://cogprints.org/5542}{{\tt Cogprints:5542}}  
+%     \href{http://cogprints.org/5542}{{\tt Cogprints:5542}}
+%
+%  If a "doi" field is present, then the journal reference becomes a
+%  clickable hyperlink to the online journal version of the paper.
 %
 % The bibtex output produced by SPIRES, while far from perfect, is pretty
 % suitable for use with this style. Indeed, this style was designed with
@@ -118,6 +122,7 @@ ENTRY
     archivePrefix
     primaryClass
     url
+    doi
   }
   {}
   { label }
@@ -449,8 +454,8 @@ FUNCTION {format.date.paren}
       if$
     }
     { month empty$
-	{"(" year * ")" *}
-	{"(" month * ", " * year * ")" *}
+	{"(" year * ") " *}
+	{"(" month * ", " * year * ") " *}
       if$
     }
   if$
@@ -577,7 +582,7 @@ FUNCTION {format.pages.nopp}
 FUNCTION {format.volume}
 { volume empty$
     { "" }
-    { "{\bf " volume * "}" * }
+    { "{\bf " volume * "} " * }
   if$
 }
 
@@ -736,6 +741,21 @@ FUNCTION {format.incoll.inproc.crossref}
   " \cite{" * crossref * "}" *
 }
 
+FUNCTION {format.journal}
+{ journal missing$   
+    { "" }
+    {journal emphasize " " *
+     format.volume *
+     format.date.paren *
+     month empty$
+	     { format.number }
+	     'skip$
+        if$ * " " *
+      format.pages.nopp *
+      }
+    if$
+}
+
 FUNCTION {article}
 { output.bibitem
   format.collaboration output
@@ -745,23 +765,17 @@ FUNCTION {article}
   crossref missing$
   { journal missing$   
     {}
-    { journal emphasize "journal" output.check
-       blank.sep
-      format.volume output
-      blank.sep
-      format.date.paren "year"  output.check
-      month empty$
-	        { format.number output }
-	        'skip$
-         if$
-      blank.sep
-      format.pages.nopp output
+    { doi missing$
+        {format.journal}
+        { "\href{http://dx.doi.org/" doi * "}{" *
+            format.journal * "}" *}
+       if$ output
       }
       if$
       report missing$
-            {format.eprint output}
-            {blank.sep format.report output format.eprint output}
-            if$
+        {format.eprint output}
+        {blank.sep format.report output format.eprint output}
+        if$
     }
     { format.article.crossref output.nonnull
       format.pages output
