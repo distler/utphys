@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 2.2. Based on:
+% UT Physics bibliographic style, ver. 2.3. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -46,6 +46,7 @@
 %                   ver 2.0   4/08 - support "new-style" eprint identifiers
 %                   ver 2.1   4/08 - support for "url" field
 %                   ver 2.2   4/08 - support for "doi" field
+%                   ver 2.3   8/09 - fix month formatting
 %
 % HyperTeX Wizardry:
 %
@@ -451,7 +452,7 @@ FUNCTION {format.date}
     }
     { month empty$
 	'year
-	{ month ", " * year * }
+	{ month capitalize ", " * year * }
       if$
     }
   if$
@@ -468,7 +469,7 @@ FUNCTION {format.date.paren}
     }
     { month empty$
 	{"(" year * ") " *}
-	{"(" month * ", " * year * ") " *}
+	{"(" month capitalize * ", " * year * ") " *}
       if$
     }
   if$
@@ -760,11 +761,7 @@ FUNCTION {format.journal}
     {journal emphasize " " *
      format.volume *
      format.date.paren *
-     month empty$
-	     { format.number }
-	     'skip$
-        if$ * " " *
-      format.pages.nopp *
+     format.pages.nopp *
       }
     if$
 }
