@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 2.3. Based on:
+% UT Physics bibliographic style, ver. 2.4. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -47,6 +47,8 @@
 %                   ver 2.1   4/08 - support for "url" field
 %                   ver 2.2   4/08 - support for "doi" field
 %                   ver 2.3   8/09 - fix month formatting
+%                   ver 2.4   7/10 - remove some deprecated font-constructws.
+%                                    fix journal number formatting.
 %
 % HyperTeX Wizardry:
 %
@@ -57,7 +59,7 @@
 %   eprint   = "hep-th/9605023"
 % both produce 
 %
-%    \href{http://arxiv.org/abs/hep-th/9605023}{{\tt hep-th/9605023}}
+%    \href{http://arxiv.org/abs/hep-th/9605023}{{\ttfamily hep-th/9605023}}
 %
 % in the bibliographic output at the appropriate point. More generally,
 % if the archive field is present, we produce a URL of the form
@@ -68,12 +70,13 @@
 %
 % "New-style" arXiv identifiers are also supported.
 %
-%     archivePrefix = "arXiv",%     eprint    = "0707.3168",
+%     archivePrefix = "arXiv",
+%     eprint    = "0707.3168",
 %     primaryClass = "hep-th",
 %
 % produces
 %
-%     \href{http://arxiv.org/abs/0707.3168}{{\tt arXiv:0707.3168 [hep-th]}}
+%     \href{http://arxiv.org/abs/0707.3168}{{\ttfamily arXiv:0707.3168 [hep-th]}}
 %
 % Another (non-arXiv) example:
 %
@@ -83,7 +86,7 @@
 %
 %  produces
 %
-%     \href{http://cogprints.org/5542}{{\tt Cogprints:5542}}
+%     \href{http://cogprints.org/5542}{{\ttfamily Cogprints:5542}}
 %
 %  If a
 %
@@ -355,10 +358,10 @@ FUNCTION {format.eprint}
      { ""}
      { archive empty$
           {"\href{http://arxiv.org/abs/" eprint * "}" * 
-             "{{\tt " * format.archive * eprint *
+             "{{\ttfamily " * format.archive * eprint *
               format.primaryClass * "}}" *}
           {"\href{" archive *  "/" * eprint * "}" * 
-             "{{\tt " * format.archive * eprint *
+             "{{\ttfamily " * format.archive * eprint *
               format.primaryClass * "}}" *}
        if$
      }
@@ -478,7 +481,7 @@ FUNCTION {format.date.paren}
 FUNCTION {format.collaboration}
 { collaboration empty$
     { "" }
-    { "{\bf " collaboration * "} " * "Collaboration" * }
+    { "{\bfseries " collaboration * "} " * "Collaboration" * }
   if$
 }
 
@@ -583,7 +586,9 @@ FUNCTION {format.pages}
 
 FUNCTION {format.pages.nopp}
 { pages empty$
-    { "" }
+    { "empty pages in " cite$ * warning$
+      ""
+    }
     { pages multi.page.check
 	{ pages n.dashify  }
 	{ pages }
@@ -596,14 +601,14 @@ FUNCTION {format.pages.nopp}
 FUNCTION {format.volume}
 { volume empty$
     { "" }
-    { "{\bf " volume * "} " * }
+    { "{\bfseries " volume * "} " * }
   if$
 }
 
 FUNCTION {format.number}
 { number empty$
     { "" }
-    { "no.~" number * "," *}
+    { "no.~" number * ", " *}
   if$
 }
 
@@ -760,6 +765,7 @@ FUNCTION {format.journal}
     { "" }
     {journal emphasize " " *
      format.volume *
+     format.number *
      format.date.paren *
      format.pages.nopp *
       }
