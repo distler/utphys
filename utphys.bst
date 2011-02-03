@@ -21,7 +21,7 @@
 %                    Jonathan Flynn' suggestion. SPIRES now supports this field.
 %                 7) Improved output of Proceedings entries
 %
-%    Modified by Jacques Distler, 4/08
+%    Modified by Jacques Distler, 2/11
 %           History: ver 1.0  9/96
 %                    ver 1.1 10/96 - added "collaboration" field
 %                    ver 1.2  7/97 - added a "\providecommand{\href}[2]{#2}"
@@ -51,6 +51,8 @@
 %                                    fix journal number formatting.
 %                   ver 2.5   9/10 - Internationalization and some more journal
 %                                    MACROs (thanks to Mateus Araujo)
+%                   ver 2.6   2/11 - Yipes! Fix capitalization of titles, spooged
+%                                    in previous version. (Reported by Ling Weak)
 %
 % HyperTeX Wizardry:
 %
@@ -469,14 +471,14 @@ FUNCTION {format.editors}
 FUNCTION {format.title}
 { title empty$
     { "" }
-    { "``" title * ",''" * }
+    { "``" title "t" change.case$ * ",''" * }
   if$
 }
 
 FUNCTION {format.title.p}
 { title empty$
     { "" }
-    { "``" title * ".''" * }
+    { "``" title "t" change.case$ * ".''" * }
   if$
 }
 
