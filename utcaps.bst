@@ -21,7 +21,7 @@
 %                    Jonathan Flynn' suggestion. SPIRES now supports this field.
 %                 7) Improved output of Proceedings entries
 %
-%    Modified by Jacques Distler, 4/08
+%    Modified by Jacques Distler, 12/18
 %           History: ver 1.0  9/96
 %                    ver 1.1 10/96 - added "collaboration" field
 %                    ver 1.2  7/97 - added a "\providecommand{\href}[2]{#2}"
@@ -473,10 +473,9 @@ FUNCTION {format.editors}
 FUNCTION {format.title}
 { title empty$
     { "" }
-    {title title text.length$ #1 substring$ "?" =
-     title title text.length$ #1 substring$ "!" =
-     title title text.length$ #1 substring$ "." =
-     or or
+    {title title text.length$ #1 substring$ duplicate$ duplicate$ "?" =
+     swap$ "!" = or
+     swap$ "." = or
       { "``" title * "''" * }
       { "``" title * ",''" * }
     if$
