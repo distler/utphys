@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 2.9. Based on:
+% UT Physics bibliographic style, ver. 2.9a. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -1106,14 +1106,14 @@ FUNCTION {mastersthesis}
 FUNCTION {misc}
 { output.bibitem
   format.collaboration output
-  format.authors output
+  format.authors "author" output.check
   title empty$
-    { howpublished new.sentence.checka }
+    'skip$
     { howpublished empty$ not
       month empty$ year empty$ and
       or
-	{ format.title.p output.nonnull }
-	{ format.title output.nonnull }
+    { format.title output.nonnull }
+    { format.title.p output.nonnull }
       if$
       blank.sep
     }
@@ -1199,14 +1199,24 @@ FUNCTION {techreport}
 FUNCTION {unpublished}
 { output.bibitem
   format.collaboration output
-  format.authors "author" output.check
+  format.authors "author" output.check  
   title empty$
-    {"{}" output}
-    {format.title.p "title" output.check}
+     { year empty$ month empty$
+       and
+       {add.period$}
+       {"{}" output}
+     if$
+     }
+     { year empty$ month empty$
+       and
+      {format.title.p "title" output.check}
+      {format.title "title" output.check}
+    if$}
   if$
   blank.sep
-  note "note" output.check
   format.date output
+  new.block
+  note "note" output.check
   new.sentence
   format.SLACcitation output
   fin.entry
