@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 2.8. Based on:
+% UT Physics bibliographic style, ver. 2.9. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -21,7 +21,7 @@
 %                    Jonathan Flynn' suggestion. SPIRES now supports this field.
 %                 7) Improved output of Proceedings entries
 %
-%    Modified by Jacques Distler, 12/18
+%    Modified by Jacques Distler, 11/22
 %           History: ver 1.0  9/96
 %                    ver 1.1 10/96 - added "collaboration" field
 %                    ver 1.2  7/97 - added a "\providecommand{\href}[2]{#2}"
@@ -55,6 +55,8 @@
 %                                    (Reported by Blake Stacey)
 %                   ver 2.8  12/18 - Fix format.title and format.title.p for when the
 %                                    title contains trailing punctuation.
+%                   ver 2.9  11/22 - Allow unpublished entry types without title field. Fix
+%                                    format.wherepublished .
 %
 % HyperTeX Wizardry:
 %
@@ -453,8 +455,7 @@ FUNCTION {format.report}
 FUNCTION {format.howpublished}
 { howpublished empty$
     { "" }
-    { howpublished capitalize
-    }
+    { howpublished }
   if$
 }
 
@@ -1199,7 +1200,10 @@ FUNCTION {unpublished}
 { output.bibitem
   format.collaboration output
   format.authors "author" output.check
-  format.title.p "title" output.check
+  title empty$
+    {"{}" output}
+    {format.title.p "title" output.check}
+  if$
   blank.sep
   note "note" output.check
   format.date output
