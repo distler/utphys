@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 2.9a. Based on:
+% UT Physics bibliographic style, ver. 3.0. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -57,6 +57,8 @@
 %                                    title contains trailing punctuation.
 %                   ver 2.9  11/22 - Allow unpublished entry types without title field. Fix
 %                                    format.wherepublished .
+%                   ver 3.0   1/23 - Actually truncate author lists with more than 6 authors
+%                                    to "auth1, ath2 et~al."
 %
 % HyperTeX Wizardry:
 %
@@ -368,9 +370,23 @@ FUNCTION {format.names}
     { namesleft #0 > }
     { s nameptr "{f.~}{vv~}{ll}{, jj}" format.name$ 't :=
       nameptr #1 >
-	{ namesleft #1 >
-	    { ", " * t * }
-	    { numnames #2 >
+{
+          nameptr #2
+          #1 + =
+          numnames #6
+          > and
+            { "others" 't :=
+              #1 'namesleft := }
+            'skip$
+          if$
+          namesleft #1 >
+            { ", " * t * }
+            {
+              s nameptr "{ll}" format.name$ duplicate$ "others" =
+                { 't := }
+                { pop$ }
+              if$
+              numnames #2 >
 		{ "," * }
 		'skip$
 	      if$
