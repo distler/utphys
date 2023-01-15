@@ -1,4 +1,4 @@
-% UT Physics bibliographic style, ver. 3.0. Based on:
+% UT Physics bibliographic style, ver. 3.1. Based on:
 %
 %X     IEEE Transactions bibliography style (29-Jan-88 version)
 %X       numeric labels, order-of-reference, IEEE abbreviations,
@@ -59,6 +59,8 @@
 %                                    format.wherepublished .
 %                   ver 3.0   1/23 - Actually truncate author lists with more than 6 authors
 %                                    to "auth1, ath2 et~al."
+%                   ver 3.1   1/23 - Change https:// URLs to https://. Truncate at 10, rather
+%                                    than 6 authors.
 %
 % HyperTeX Wizardry:
 %
@@ -69,12 +71,12 @@
 %   eprint   = "hep-th/9605023"
 % both produce 
 %
-%    \href{http://arxiv.org/abs/hep-th/9605023}{{\ttfamily hep-th/9605023}}
+%    \href{https://arxiv.org/abs/hep-th/9605023}{{\ttfamily hep-th/9605023}}
 %
 % in the bibliographic output at the appropriate point. More generally,
 % if the archive field is present, we produce a URL of the form
 % "archive/eprint" as the first argument of the \href. If absent, the base
-% URL defaults to "http://arxiv.org/abs"
+% URL defaults to "https://arxiv.org/abs"
 % If you are using a hypertex macropackage, like hyperref.sty, this command
 % will create a link to the eprint at Los Alamos (or wherever).
 %
@@ -86,17 +88,17 @@
 %
 % produces
 %
-%     \href{http://arxiv.org/abs/0707.3168}{{\ttfamily arXiv:0707.3168 [hep-th]}}
+%     \href{https://arxiv.org/abs/0707.3168}{{\ttfamily arXiv:0707.3168 [hep-th]}}
 %
 % Another (non-arXiv) example:
 %
-%     archive = "http://cogprints.org",
+%     archive = "https://cogprints.org",
 %     eprint = "5542",
 %     archivePrefix = "Cogprints",
 %
 %  produces
 %
-%     \href{http://cogprints.org/5542}{{\ttfamily Cogprints:5542}}  
+%     \href{https://cogprints.org/5542}{{\ttfamily Cogprints:5542}}  
 %
 %  If a
 %
@@ -156,9 +158,9 @@ MACRO {prl} {"Phys. Rev. Lett."}
 MACRO {repmp} {"Rep. Math. Phys"}
 MACRO {rmp} {"Rev. Mod. Phys."}
 
-MACRO {arXiv}     {"http://arxiv.org/abs"}
-MACRO {cogprints} {"http://cogprints.org"}
-MACRO {pubmed}    {"http://www.ncbi.nlm.nih.gov/pubmed"}
+MACRO {arXiv}     {"https://arxiv.org/abs"}
+MACRO {cogprints} {"https://cogprints.org"}
+MACRO {pubmed}    {"https://www.ncbi.nlm.nih.gov/pubmed"}
 
 ENTRY
   { address
@@ -373,7 +375,7 @@ FUNCTION {format.names}
 {
           nameptr #2
           #1 + =
-          numnames #6
+          numnames #10
           > and
             { "others" 't :=
               #1 'namesleft := }
@@ -432,7 +434,7 @@ FUNCTION {format.eprint}
 { eprint empty$
      { ""}
      { archive empty$
-          {"\href{http://arxiv.org/abs/" eprint * "}" * 
+          {"\href{https://arxiv.org/abs/" eprint * "}" * 
              "{{\ttfamily " * format.archive * eprint *
               format.primaryClass * "}}" *}
           {"\href{" archive *  "/" * eprint * "}" * 
@@ -455,7 +457,7 @@ FUNCTION {add.doi}
     { skip$ }
     { doi empty$
         {}
-        {"\href{http://dx.doi.org/" doi * "}{" * swap$ * "}" *}
+        {"\href{https://dx.doi.org/" doi * "}{" * swap$ * "}" *}
       if$
     }
   if$
